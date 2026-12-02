@@ -140,6 +140,29 @@
     .reflection { background: linear-gradient(135deg, #eaf7f0, #f4f0ff); }
     .footer { text-align: center; color: var(--muted); padding: 28px 10px 8px; border-top: 1px solid var(--line); font-size: .9rem; }
     .note { color: var(--muted); font-size: .88rem; margin-top: 14px; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 16px; }
+    .flow span { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 750; font-size: .9rem; color: var(--ink); }
+    .flow i { font-style: normal; color: var(--purple); font-weight: 800; }
+    .ev-doc { margin-top: 22px; background: linear-gradient(135deg, #fff 0%, #f8f5ff 100%); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .ev-head { padding: clamp(22px, 4vw, 34px); background: linear-gradient(135deg, #eaf7f0, #f4f0ff); border-bottom: 1px solid var(--line); }
+    .ev-head h3 { margin: 12px 0 6px; font-family: Georgia, serif; font-size: clamp(1.4rem, 3.4vw, 2rem); color: #5e5795; line-height: 1.2; }
+    .ev-head p { margin: 0; color: var(--muted); }
+    .ev-body { padding: clamp(18px, 4vw, 34px); display: grid; gap: 16px; }
+    .ev-q { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+    .ev-num { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--lavender); color: var(--purple); font-weight: 850; }
+    .ev-q p { margin: 0; color: #536174; }
+    .ev-q ul { margin: 0; padding: 0; list-style: none; color: #536174; }
+    .ev-q ol { margin: 0; padding-left: 22px; color: #536174; }
+    .ev-q ol li { margin-bottom: 7px; padding-left: 4px; }
+    .ev-q ol li::marker { color: var(--purple); font-weight: 800; }
+    .ev-list li { margin-bottom: 6px; }
+    .ev-quote { margin-top: 0; }
+    .answers { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+    .answer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 15px; border-radius: 14px; font-weight: 800; font-size: .88rem; letter-spacing: .04em; }
+    .answer b { opacity: .6; font-size: .8rem; }
+    .answer.ag { background: var(--pink); color: #a2476f; }
+    .answer.pa { background: var(--lavender); color: var(--purple); }
+    .answer.as { background: var(--mint); color: var(--green); }
     @media (max-width: 800px) {
       .nav-inner { align-items: flex-start; flex-direction: column; }
       .nav-links { justify-content: flex-start; }
@@ -147,13 +170,15 @@
       .hero-art { min-height: 250px; }
       .story-art { order: -1; min-height: 240px; }
       .grid-3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .answers { grid-template-columns: repeat(2, minmax(0,1fr)); }
     }
     @media (max-width: 560px) {
       main { padding: 22px 15px 48px; }
       .nav-inner { padding: 10px 15px; }
       .nav-links { gap: 2px; }
       .nav-links a { font-size: .8rem; padding: 7px 9px; }
-      .meta-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .meta-grid, .grid-2, .grid-3, .answers { grid-template-columns: 1fr; }
+      .ev-q { grid-template-columns: 1fr; }
       .section-heading { display: block; }
       .member-card, .member-card.with-photo { grid-template-columns: 1fr; }
     }
@@ -168,6 +193,7 @@
         <a href="#comunicacion">Comunicación</a>
         <a href="#estilos">Estilos</a>
         <a href="#tematicas">Temáticas</a>
+        <a href="#noverbal">No verbal</a>
         <a href="#asertiva">Asertiva</a>
         <a href="#pilares">Pilares</a>
         <a href="#conversacion">Conversación</a>
@@ -297,9 +323,26 @@
       </div>
     </section>
 
+    <section id="noverbal">
+      <div class="section-heading">
+        <div><span class="kicker">04 · Más allá de las palabras</span><h2>Comunicación no verbal</h2><p>Todo lo que comunicamos sin hablar: gestos, miradas, espacio, tiempo y tono. A menudo pesa más que las palabras.</p></div>
+      </div>
+      <div class="grid-3">
+        <article class="panel soft-lavender"><div class="icon-bubble">🖐</div><h3>Kinesia (gestos y postura)</h3><p>Movimientos del cuerpo, las manos y la postura que acompañan lo que decimos.</p><p><strong>Ejemplo:</strong> Asentir con la cabeza para mostrar acuerdo, o cruzarte de brazos en una reunión y parecer a la defensiva.</p></article>
+        <article class="panel soft-mint"><div class="icon-bubble">👀</div><h3>Oculésica (la mirada)</h3><p>Uso de los ojos y el contacto visual para mostrar atención, interés o inseguridad.</p><p><strong>Ejemplo:</strong> Mirar a los ojos mientras tu compañero explica muestra que lo escuchas; mirar el celular transmite desinterés.</p></article>
+        <article class="panel soft-pink"><div class="icon-bubble">⌁</div><h3>Expresiones y microexpresiones faciales</h3><p>Gestos de la cara; las microexpresiones duran una fracción de segundo y revelan emociones reales.</p><p><strong>Ejemplo:</strong> Una sonrisa amable al saludar, o un leve fruncido del ceño que delata molestia aunque digas “está bien”.</p></article>
+        <article class="panel soft-peach"><div class="icon-bubble">↔</div><h3>Proxémica (el espacio)</h3><p>Uso de la distancia entre las personas, que cambia según la confianza y la cultura.</p><p><strong>Ejemplo:</strong> Hablar a un metro con un cliente en una reunión formal, y mucho más cerca con un amigo cercano.</p></article>
+        <article class="panel soft-lavender"><div class="icon-bubble">🔊</div><h3>Paralenguaje</h3><p>Cómo se dice algo: el tono, el volumen, el ritmo, las pausas y los silencios.</p><p><strong>Ejemplo:</strong> Decir “claro, perfecto” con tono alegre o con tono seco y cortante cambia por completo el mensaje.</p></article>
+        <article class="panel soft-mint"><div class="icon-bubble">🤝</div><h3>Háptica (el contacto)</h3><p>Comunicación mediante el tacto, que expresa saludo, apoyo o cercanía, según el contexto.</p><p><strong>Ejemplo:</strong> Un apretón de manos firme al conocer a alguien, o una palmada en el hombro para animar a un compañero.</p></article>
+        <article class="panel soft-pink"><div class="icon-bubble">⏱</div><h3>Cronémica (el tiempo)</h3><p>Manejo del tiempo como mensaje: la puntualidad, la duración y la rapidez de las respuestas.</p><p><strong>Ejemplo:</strong> Llegar puntual a la entrevista demuestra responsabilidad; llegar tarde puede mostrar poco interés.</p></article>
+        <article class="panel soft-peach"><div class="icon-bubble">👔</div><h3>Apariencia y objetos</h3><p>La forma de vestir, el arreglo personal y los objetos que usamos comunican identidad y respeto.</p><p><strong>Ejemplo:</strong> Vestir de manera formal en una sustentación, o llevar el uniforme del SENA en la formación.</p></article>
+        <article class="panel soft-lavender"><div class="icon-bubble">🧍</div><h3>Postura y orientación corporal</h3><p>La forma de sentarse, pararse y hacia dónde apunta el cuerpo muestra ánimo y disposición.</p><p><strong>Ejemplo:</strong> Inclinarte un poco hacia quien habla demuestra interés; encorvarte y mirar hacia la puerta indica ganas de irte.</p></article>
+      </div>
+    </section>
+
     <section id="asertiva">
       <div class="section-heading">
-        <div><span class="kicker">04 · En el entorno profesional</span><h2>Comunicación asertiva en ADSO</h2><p>Su papel en el desempeño del tecnólogo en Análisis y Desarrollo de Software.</p></div>
+        <div><span class="kicker">05 · En el entorno profesional</span><h2>Comunicación asertiva en ADSO</h2><p>Su papel en el desempeño del tecnólogo en Análisis y Desarrollo de Software.</p></div>
       </div>
       <div class="grid-3">
         <article class="panel"><h3>Claridad en los requisitos</h3><p>Ayuda a que el equipo comprenda lo que necesita el cliente y evita errores o retrabajos.</p></article>
@@ -313,7 +356,7 @@
 
     <section id="pilares">
       <div class="section-heading">
-        <div><span class="kicker">05 · Base de todo mensaje</span><h2>Los 4 pilares de la comunicación</h2><p>Habilidades que se complementan para comunicarnos bien.</p></div>
+        <div><span class="kicker">06 · Base de todo mensaje</span><h2>Los 4 pilares de la comunicación</h2><p>Habilidades que se complementan para comunicarnos bien, junto con tres capacidades que las fortalecen.</p></div>
       </div>
       <div class="grid-2">
         <article class="panel soft-lavender"><div class="icon-bubble">🗣</div><h3>Hablar</h3><p>Expresar ideas con claridad, buen tono y vocabulario adecuado, ordenando lo que se quiere decir. En ADSO sirve para explicar avances y proponer soluciones.</p></article>
@@ -321,11 +364,16 @@
         <article class="panel soft-peach"><div class="icon-bubble">📖</div><h3>Leer</h3><p>Interpretar textos, documentación y mensajes para construir conocimiento. Un desarrollador lee manuales, código y requerimientos todos los días.</p></article>
         <article class="panel soft-pink"><div class="icon-bubble">✎</div><h3>Escribir</h3><p>Plasmar las ideas con orden y precisión en informes, correos y documentos, de modo que otras personas puedan entenderlas sin ayuda.</p></article>
       </div>
+      <div class="grid-3" style="margin-top:18px">
+        <article class="panel soft-mint"><div class="icon-bubble">👁</div><h3>Observar</h3><p>Mirar con atención y de forma intencional lo que ocurre: gestos, actitudes, el ambiente y la forma en que reaccionan los demás. Observar antes de hablar ayuda a elegir mejor las palabras y a detectar lo que no se dice. En ADSO sirve para notar cómo usan el sistema los usuarios.</p></article>
+        <article class="panel soft-lavender"><div class="icon-bubble">🔍</div><h3>Analizar</h3><p>Separar la información en partes para entenderla, compararla y sacar conclusiones antes de responder. Permite distinguir hechos de opiniones y dar respuestas razonadas. En ADSO es esencial para estudiar un requisito o encontrar la causa de un error.</p></article>
+        <article class="panel soft-peach"><div class="icon-bubble">✨</div><h3>Percibir</h3><p>Captar e interpretar lo que recibimos a través de los sentidos, las emociones y la experiencia: el tono de voz, el ánimo del equipo o el malestar de un cliente. La percepción cambia de una persona a otra, por eso conviene confirmar lo que entendimos preguntando.</p></article>
+      </div>
     </section>
 
     <section id="conversacion">
       <div class="section-heading">
-        <div><span class="kicker">06 · Cómo conversamos</span><h2>Forma, tipo y estilo de una conversación</h2><p>Tres maneras de describir cualquier conversación.</p></div>
+        <div><span class="kicker">07 · Cómo conversamos</span><h2>Forma, tipo y estilo de una conversación</h2><p>Tres maneras de describir cualquier conversación.</p></div>
       </div>
       <div class="grid-3">
         <article class="panel soft-lavender">
@@ -354,7 +402,7 @@
 
     <section id="funciones">
       <div class="section-heading">
-        <div><span class="kicker">07 · Según Roman Jakobson</span><h2>Funciones del lenguaje</h2><p>Cada mensaje tiene una intención principal.</p></div>
+        <div><span class="kicker">08 · Según Roman Jakobson</span><h2>Funciones del lenguaje</h2><p>Cada mensaje tiene una intención principal.</p></div>
       </div>
       <div class="grid-3">
         <article class="panel soft-lavender"><div class="icon-bubble">ℹ</div><h3>Referencial</h3><p>Informa sobre hechos, datos y la realidad; se centra en el contexto. Ej.: “La reunión es a las 3 p. m.”</p></article>
@@ -368,33 +416,43 @@
 
     <section id="modelos">
       <div class="section-heading">
-        <div><span class="kicker">08 · Comparación</span><h2>Modelo tradicional vs. modelo de Jakobson</h2><p>Dos formas de explicar cómo nos comunicamos.</p></div>
+        <div><span class="kicker">09 · Comparación</span><h2>Modelo tradicional vs. modelo de Jakobson</h2><p>Dos formas de explicar cómo nos comunicamos: una sencilla y lineal, y otra que analiza todos los factores del mensaje.</p></div>
       </div>
       <div class="grid-2">
         <article class="panel soft-peach">
           <span class="tag">Modelo tradicional</span>
-          <h3 style="margin-top:12px">Un esquema lineal y sencillo</h3>
-          <p><strong>Elementos:</strong> emisor, mensaje y receptor.</p>
-          <p><strong>Dirección:</strong> en un solo sentido, del emisor al receptor.</p>
-          <p><strong>Contexto:</strong> no se tiene en cuenta.</p>
-          <p><strong>Funciones:</strong> no las contempla.</p>
-          <p><strong>Uso:</strong> explicar la idea básica de comunicar.</p>
+          <h3 style="margin-top:12px">Comunicación lineal</h3>
+          <div class="flow"><span>Emisor</span><i>→</i><span>Mensaje</span><i>→</i><span>Receptor</span></div>
+          <p>Explica la comunicación como un envío de información en una sola dirección: alguien emite un mensaje y otra persona lo recibe.</p>
+          <p><strong>Emisor:</strong> quien envía el mensaje.</p>
+          <p><strong>Mensaje:</strong> la información que se transmite.</p>
+          <p><strong>Receptor:</strong> quien recibe e interpreta el mensaje.</p>
+          <p><strong>Limitación:</strong> no considera el contexto, el código ni la intención del mensaje, y casi no contempla la respuesta.</p>
+          <p><strong>Ejemplo:</strong> un profesor da una instrucción y el estudiante la recibe.</p>
         </article>
         <article class="panel soft-lavender">
           <span class="tag">Modelo de Jakobson</span>
-          <h3 style="margin-top:12px">Un esquema más completo</h3>
-          <p><strong>Elementos:</strong> emisor, receptor, mensaje, contexto, código y canal.</p>
-          <p><strong>Dirección:</strong> admite la respuesta y la interacción.</p>
-          <p><strong>Contexto:</strong> es un factor clave del mensaje.</p>
-          <p><strong>Funciones:</strong> cada factor activa una función del lenguaje.</p>
-          <p><strong>Uso:</strong> analizar a fondo la intención de un mensaje.</p>
+          <h3 style="margin-top:12px">Seis factores, seis funciones</h3>
+          <div class="flow"><span>Contexto</span><i>↓</i><span>Emisor</span><i>→</i><span>Mensaje</span><i>→</i><span>Receptor</span></div>
+          <div class="flow" style="margin-top:-6px"><span>Canal</span><i>+</i><span>Código</span></div>
+          <p>Roman Jakobson propuso que en toda comunicación intervienen seis factores y que cada uno da origen a una función del lenguaje. Así se puede analizar qué intención tiene lo que se dice.</p>
+          <p><strong>Ventaja:</strong> incluye contexto, código y canal, y explica para qué se comunica, no solo qué se comunica.</p>
+          <p><strong>Ejemplo:</strong> “¿Me escuchas bien?” es un mensaje cuyo propósito es comprobar el canal (función fática).</p>
         </article>
+      </div>
+      <div class="grid-3" style="margin-top:18px">
+        <article class="panel soft-pink"><div class="icon-bubble">♡</div><h3>Emisor → Emotiva</h3><p>Quien envía el mensaje y expresa sus emociones o estados de ánimo.</p></article>
+        <article class="panel soft-peach"><div class="icon-bubble">☝</div><h3>Receptor → Conativa</h3><p>Quien recibe el mensaje y a quien se busca influir o pedirle algo.</p></article>
+        <article class="panel soft-lavender"><div class="icon-bubble">ℹ</div><h3>Contexto → Referencial</h3><p>La situación o realidad de la que se habla; el mensaje informa sobre ella.</p></article>
+        <article class="panel soft-mint"><div class="icon-bubble">✿</div><h3>Mensaje → Poética</h3><p>El contenido y su forma; se cuida cómo se dice para que sea creativo.</p></article>
+        <article class="panel soft-lavender"><div class="icon-bubble">☎</div><h3>Canal → Fática</h3><p>El medio físico o virtual; se verifica que la comunicación siga abierta.</p></article>
+        <article class="panel soft-pink"><div class="icon-bubble">Aa</div><h3>Código → Metalingüística</h3><p>El conjunto de signos o idioma compartido; se usa para explicar el propio lenguaje.</p></article>
       </div>
     </section>
 
     <section id="objetivo-subjetivo">
       <div class="section-heading">
-        <div><span class="kicker">09 · Mirada de la página</span><h2>Lo objetivo y lo subjetivo del portafolio</h2><p>Objetivo: lo verificable. Subjetivo: lo personal, según mi experiencia.</p></div>
+        <div><span class="kicker">10 · Mirada de la página</span><h2>Lo objetivo y lo subjetivo del portafolio</h2><p>Objetivo: lo verificable. Subjetivo: lo personal, según mi experiencia.</p></div>
       </div>
       <div class="grid-2">
         <article class="panel soft-mint">
@@ -414,7 +472,7 @@
 
     <section id="reflexion">
       <div class="section-heading">
-        <div><span class="kicker">10 · Pensamiento personal</span><h2>Reflexión: tipos de comunicación</h2><p>Lo que representa este aprendizaje en el trabajo y en la vida diaria.</p></div>
+        <div><span class="kicker">11 · Pensamiento personal</span><h2>Reflexión: tipos de comunicación</h2><p>Lo que representa este aprendizaje en el trabajo y en la vida diaria.</p></div>
       </div>
       <article class="panel reflection">
         <p>Durante esta formación comprendí que no existe una sola manera de comunicarnos. Las palabras son importantes, pero también lo son nuestros gestos, la actitud, la escucha y la forma en que organizamos un mensaje escrito. Cada tipo de comunicación cumple una función y puede influir en cómo otras personas entienden lo que queremos expresar.</p>
@@ -425,7 +483,7 @@
 
     <section id="cuento">
       <div class="section-heading">
-        <div><span class="kicker">11 · Actividad de escritura</span><h2>Un cuento para recordar</h2><p>Creatividad, vocabulario y una pequeña aventura junto al río.</p></div>
+        <div><span class="kicker">12 · Actividad de escritura</span><h2>Un cuento para recordar</h2><p>Creatividad, vocabulario y una pequeña aventura junto al río.</p></div>
       </div>
       <article class="story">
         <div class="story-text">
@@ -468,7 +526,7 @@
 
     <section id="evidencias">
       <div class="section-heading">
-        <div><span class="kicker">12 · Trabajos realizados</span><h2>Galería de evidencias</h2><p>Accesos a los archivos y actividades desarrolladas durante la formación.</p></div>
+        <div><span class="kicker">13 · Trabajos realizados</span><h2>Galería de evidencias</h2><p>Accesos a los archivos y actividades desarrolladas durante la formación.</p></div>
       </div>
       <div class="grid-3">
         <article class="work-card">
@@ -484,12 +542,55 @@
           <a class="work-link" href="https://docs.google.com/presentation/d/1NjqQoWgWrQg8vtkqJtfBsmY1t1ws9QVn/edit?slide=id.p1#slide=id.p1" target="_blank" rel="noopener noreferrer">Abrir presentación ↗</a>
         </article>
       </div>
+      <article class="ev-doc" id="evidencia-3">
+        <div class="ev-head">
+          <span class="tag">Evidencia 03</span>
+          <h3>Trabajo de comunicaciones</h3>
+          <p><strong>Nombres:</strong> Alejandra londoño- maría paula rivera</p>
+        </div>
+        <div class="ev-body">
+          <div class="ev-q"><div class="ev-num">1</div>
+            <div><p>Según el video los tipos de comunicación son:</p>
+            <ul class="ev-list" style="margin-top:10px"><li>- Comunicación pasiva</li><li>- Comunicación agresiva</li><li>- Comunicación pasivo-agresiva</li><li>- Comunicación asertiva</li></ul></div>
+          </div>
+          <div class="ev-q"><div class="ev-num">2</div>
+            <p>La comunicación pasiva es cuando una persona no expresa lo que piensa o siente y pone las necesidades o gustos de los demás por encima de los propios para evitar algun conflicto o intentar encajar. al cambio, la comunicación agresiva es cuando una persona expresa sus ideas, gustos o expresa sus sentimientos sin respetar a las demas personas presentes, ni las opiniones de los demás.</p>
+          </div>
+          <div class="ev-q"><div class="ev-num">3</div>
+            <p>cuando en clases el maestro manda a hacer un trabajo en parejas y un compañero que solo se ha estado riendo mientras el otro trabaja le pide lo que a avazando para copiarse y este responde diciendo "si claro porque si fuera por usted no hacemos nada y perdemos"</p>
+          </div>
+          <div class="ev-q"><div class="ev-num">4</div>
+            <ol>
+              <li>Respetar las opiniones e ideas de los demás, aunque uno mismo no esté de acuerdo con ellas.</li>
+              <li>Expresar los sentimientos y emociones de manera respetuosa, honesta y clara para evitar malentendidos.</li>
+              <li>Defender los derechos sin irrespetar los derechos de los demás</li>
+              <li>Escuchar atentamente y sin interrumpir cuando otra persona habla.</li>
+              <li>Utiliza un tono de voz tranquilo y respetuoso.</li>
+              <li>Expresar las ideas con respeto sin opacar las de los demas siendo directo y firme</li>
+              <li>Tener empatía y comprender los sentimientos de los demás entendiendo que todos viven de manera distinta</li>
+              <li>Saber decir «no» cuando no estas de acuerdo o no puedes hacer algo</li>
+              <li>Controlar las emociones al enfrentar situaciones difíciles o conflictos que puedan alterarnos.</li>
+              <li>Buscar resolver los problemas comunicandose bien y hablando las cosas para llegar a acuerdos y también defender los propios derechos sin ofender ni agredir a otras personas.</li>
+            </ol>
+          </div>
+          <div class="ev-q"><div class="ev-num">5</div>
+            <div class="answers">
+              <div class="answer ag"><b>1.</b> AGRESIVO</div>
+              <div class="answer pa"><b>2.</b> PASIVO</div>
+              <div class="answer pa"><b>3.</b> PASIVO</div>
+              <div class="answer ag"><b>4.</b> AGRESIVO</div>
+              <div class="answer pa"><b>5.</b> PASIVO</div>
+              <div class="answer as"><b>6.</b> ASERTIVO</div>
+            </div>
+          </div>
+        </div>
+      </article>
       <p class="note">Importante: crea una carpeta llamada <strong>trabajos</strong> junto a este index.html y coloca allí tus archivos. Luego cambia cada enlace por el nombre exacto del archivo. Si el archivo es una presentación, puede ser .pptx o .pdf; actualiza también la extensión del enlace.</p>
     </section>
 
     <section id="integrantes">
       <div class="section-heading">
-        <div><span class="kicker">13 · Quién presenta este portafolio</span><h2>Integrante</h2><p>Una aprendiz en formación, construyendo habilidades para su futuro profesional.</p></div>
+        <div><span class="kicker">14 · Quién presenta este portafolio</span><h2>Integrante</h2><p>Una aprendiz en formación, construyendo habilidades para su futuro profesional.</p></div>
       </div>
       <div class="member-card with-photo">
         <img class="avatar-photo" src="imagenes/alejandra.jpg" alt="Foto de Alejandra Londoño Cantero" onerror="this.outerHTML='<div class=&quot;avatar&quot;>AL</div>'">
