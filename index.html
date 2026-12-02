@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio académico de Alejandra Londoño Cantero - Trabajo final de comunicaciones.">
+  <title>Portafolio | Alejandra Londoño</title>
+  <style>
+    :root {
+      --ink: #263342;
+      --muted: #647386;
+      --cream: #fbf8f2;
+      --paper: #ffffff;
+      --lavender: #e9e4fb;
+      --purple: #7564b5;
+      --mint: #dff3e9;
+      --green: #477d69;
+      --peach: #ffe8dc;
+      --pink: #f8e3ed;
+      --line: #e8e6ee;
+      --shadow: 0 16px 42px rgba(53, 54, 82, .09);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(233,228,251,.7), transparent 24rem),
+        radial-gradient(circle at 92% 28%, rgba(223,243,233,.75), transparent 25rem),
+        var(--cream);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .navbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(251,248,242,.91);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(232,230,238,.9);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: auto; padding: 13px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { font-weight: 850; letter-spacing: -.04em; color: var(--purple); white-space: nowrap; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; }
+    .nav-links a {
+      padding: 8px 12px; border-radius: 999px; color: var(--muted);
+      font-size: .88rem; font-weight: 650; transition: .2s;
+    }
+    .nav-links a:hover { background: var(--lavender); color: var(--purple); }
+    main { max-width: 1180px; margin: auto; padding: 34px 24px 70px; }
+    section { scroll-margin-top: 88px; margin: 28px 0 58px; }
+    .hero {
+      display: grid; grid-template-columns: 1.25fr .75fr; gap: 24px;
+      align-items: stretch; margin-top: 12px;
+    }
+    .hero-copy, .hero-art, .panel, .work-card, .member-card {
+      border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-copy {
+      padding: clamp(28px, 5vw, 58px);
+      background: linear-gradient(135deg, #fff 5%, #f1edff 100%);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-self: flex-start; padding: 6px 13px;
+      border-radius: 999px; background: var(--mint); color: var(--green);
+      font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.8rem); line-height: 1.04; letter-spacing: -.06em; margin: 18px 0; }
+    h1 span { color: var(--purple); }
+    .hero-copy p { max-width: 650px; color: var(--muted); font-size: 1.06rem; }
+    .hero-art {
+      background: linear-gradient(145deg, #e0f4e9, #f7e7ef);
+      min-height: 320px; display: grid; place-items: center; overflow: hidden; padding: 20px;
+    }
+    .hero-art svg { width: min(100%, 350px); height: auto; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 25px; }
+    .meta {
+      background: rgba(255,255,255,.8); border: 1px solid var(--line);
+      padding: 13px 15px; border-radius: 16px;
+    }
+    .meta small { display: block; color: var(--muted); font-size: .76rem; }
+    .meta strong { font-size: .96rem; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: -.045em; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); }
+    .kicker { color: var(--purple); font-weight: 800; font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+    .panel { background: var(--paper); padding: 25px; }
+    .panel h3, .work-card h3, .member-card h3 { margin: 0 0 9px; font-size: 1.16rem; }
+    .panel p { margin: 0; color: var(--muted); }
+    .icon-bubble {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 14px; background: var(--lavender); color: var(--purple);
+      font-size: 1.25rem; margin-bottom: 15px;
+    }
+    .soft-mint { background: #f0faf5; }
+    .soft-peach { background: #fff5ef; }
+    .soft-pink { background: #fff4f8; }
+    .soft-lavender { background: #f7f5ff; }
+    .story {
+      background: linear-gradient(135deg, #fff 0%, #f8f5ff 100%);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
+      display: grid; grid-template-columns: 1.1fr .9fr;
+    }
+    .story-text { padding: clamp(24px, 4vw, 42px); }
+    .story-text h3 { font-family: Georgia, serif; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; margin: 9px 0 22px; color: #5e5795; }
+    .story-text p { color: #536174; margin: 0 0 15px; }
+    .story-art { background: linear-gradient(145deg, #dff3e9, #fce9d9); display: grid; place-items: center; padding: 20px; min-height: 300px; }
+    .story-art svg { width: min(100%, 340px); height: auto; }
+    .quote {
+      border-left: 4px solid #9b8bd6; padding: 12px 17px; margin-top: 20px;
+      background: rgba(233,228,251,.55); border-radius: 0 14px 14px 0; color: #5d568d; font-weight: 650;
+    }
+    .work-card {
+      padding: 23px; background: white; display: flex; flex-direction: column; min-height: 215px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .work-card:hover { transform: translateY(-4px); box-shadow: 0 20px 45px rgba(53,54,82,.13); }
+    .work-card p { color: var(--muted); margin: 0 0 18px; flex: 1; }
+    .tag { display: inline-block; align-self: flex-start; border-radius: 999px; padding: 5px 10px; background: var(--peach); color: #98654e; font-size: .74rem; font-weight: 750; }
+    .work-link { color: var(--purple); font-weight: 800; font-size: .9rem; }
+    .member-card { background: white; padding: 26px; display: grid; grid-template-columns: 74px 1fr; gap: 17px; align-items: start; }
+    .avatar {
+      width: 74px; height: 74px; display: grid; place-items: center;
+      border-radius: 22px; background: var(--lavender); color: var(--purple);
+      font-size: 1.55rem; font-weight: 850;
+    }
+    .member-card p { color: var(--muted); margin: 0; }
+    .reflection { background: linear-gradient(135deg, #eaf7f0, #f4f0ff); }
+    .footer { text-align: center; color: var(--muted); padding: 28px 10px 8px; border-top: 1px solid var(--line); font-size: .9rem; }
+    .note { color: var(--muted); font-size: .88rem; margin-top: 14px; }
+    @media (max-width: 800px) {
+      .nav-inner { align-items: flex-start; flex-direction: column; }
+      .nav-links { justify-content: flex-start; }
+      .hero, .story { grid-template-columns: 1fr; }
+      .hero-art { min-height: 250px; }
+      .story-art { order: -1; min-height: 240px; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 560px) {
+      main { padding: 22px 15px 48px; }
+      .nav-inner { padding: 10px 15px; }
+      .nav-links { gap: 2px; }
+      .nav-links a { font-size: .8rem; padding: 7px 9px; }
+      .meta-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .section-heading { display: block; }
+      .member-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio">ALEJANDRA · PORTAFOLIO</a>
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#comunicacion">Comunicación</a>
+        <a href="#tematicas">Temáticas</a>
+        <a href="#reflexion">Reflexión</a>
+        <a href="#cuento">Cuento</a>
+        <a href="#evidencias">Evidencias</a>
+        <a href="#integrantes">Integrante</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">Trabajo final · Comunicaciones</span>
+        <h1>Comunicar para <span>conectar</span> e innovar.</h1>
+        <p>Este espacio reúne los aprendizajes, actividades y evidencias desarrollados durante la formación de comunicaciones, y muestra cómo una comunicación clara y respetuosa fortalece el trabajo en equipo.</p>
+        <div class="meta-grid">
+          <div class="meta"><small>Aprendiz</small><strong>Alejandra Londoño Cantero</strong></div>
+          <div class="meta"><small>Número de ficha</small><strong>3494620</strong></div>
+          <div class="meta"><small>Proyecto</small><strong>Trabajo final</strong></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Ilustración decorativa de una ranita">
+        <svg viewBox="0 0 360 310" role="img" aria-label="Ranita verde sentada sobre una hoja">
+          <ellipse cx="180" cy="270" rx="130" ry="17" fill="#9ac8ad" opacity=".35"/>
+          <path d="M65 246 Q180 188 295 246 Q185 293 65 246Z" fill="#76b994"/>
+          <path d="M180 245 Q183 211 236 219" fill="none" stroke="#4f9874" stroke-width="4" stroke-linecap="round"/>
+          <path d="M104 214 Q91 184 116 168 Q133 156 151 174 L164 195Z" fill="#69b986"/>
+          <path d="M256 214 Q269 184 244 168 Q227 156 209 174 L196 195Z" fill="#69b986"/>
+          <ellipse cx="180" cy="196" rx="91" ry="67" fill="#77c58f"/>
+          <circle cx="124" cy="139" r="35" fill="#80ce98"/>
+          <circle cx="236" cy="139" r="35" fill="#80ce98"/>
+          <ellipse cx="180" cy="166" rx="91" ry="67" fill="#80ce98"/>
+          <ellipse cx="145" cy="138" rx="12" ry="16" fill="#fff"/>
+          <ellipse cx="215" cy="138" rx="12" ry="16" fill="#fff"/>
+          <circle cx="148" cy="140" r="6" fill="#263b35"/>
+          <circle cx="212" cy="140" r="6" fill="#263b35"/>
+          <ellipse cx="180" cy="181" rx="43" ry="31" fill="#b5e5a6"/>
+          <path d="M166 180 Q180 194 194 180" fill="none" stroke="#477d69" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="119" cy="174" r="9" fill="#f5a9a8" opacity=".7"/>
+          <circle cx="241" cy="174" r="9" fill="#f5a9a8" opacity=".7"/>
+          <path d="M90 87 Q105 64 130 82" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+          <circle cx="278" cy="88" r="8" fill="#fff" opacity=".8"/>
+          <circle cx="298" cy="112" r="5" fill="#fff" opacity=".8"/>
+          <path d="M60 125 Q42 110 53 93" fill="none" stroke="#76b994" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="comunicacion">
+      <div class="section-heading">
+        <div><span class="kicker">01 · Punto de partida</span><h2>¿Qué es la comunicación?</h2><p>Una herramienta esencial para la vida y el entorno laboral.</p></div>
+      </div>
+      <div class="grid-2">
+        <article class="panel">
+          <div class="icon-bubble">✦</div>
+          <h3>La comunicación</h3>
+          <p>La comunicación es el proceso mediante el cual compartimos información, ideas, sentimientos y conocimientos con otras personas. Para lograrlo utilizamos palabras, gestos, imágenes, sonidos y diferentes medios. No se trata solamente de hablar: también implica escuchar, comprender y responder.</p>
+        </article>
+        <article class="panel soft-mint">
+          <div class="icon-bubble">↗</div>
+          <h3>¿Por qué es importante?</h3>
+          <p>Una buena comunicación permite evitar malentendidos, expresar necesidades, construir relaciones de confianza y trabajar de manera organizada. En el desarrollo de software ayuda a comprender los requisitos, coordinar tareas, compartir soluciones y mantener una buena relación con clientes y compañeros.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tematicas">
+      <div class="section-heading">
+        <div><span class="kicker">02 · Aprendizajes</span><h2>Temáticas de formación</h2><p>Conceptos que fortalecen la manera de relacionarnos y trabajar.</p></div>
+      </div>
+      <div class="grid-3">
+        <article class="panel soft-lavender"><div class="icon-bubble">💬</div><h3>Comunicación verbal</h3><p>Se transmite mediante palabras habladas. Es importante expresarse con claridad, organizar las ideas y utilizar un tono adecuado.</p></article>
+        <article class="panel soft-mint"><div class="icon-bubble">👀</div><h3>Comunicación no verbal</h3><p>Comunica mediante gestos, posturas, miradas y movimientos. Puede reforzar o cambiar el sentido de un mensaje.</p></article>
+        <article class="panel soft-peach"><div class="icon-bubble">✉</div><h3>Comunicación escrita</h3><p>Permite transmitir información por medio de textos, mensajes, informes y documentos de forma organizada.</p></article>
+        <article class="panel soft-pink"><div class="icon-bubble">◇</div><h3>Kinesis</h3><p>Estudia los movimientos corporales y gestos que acompañan la comunicación y expresan información.</p></article>
+        <article class="panel soft-lavender"><div class="icon-bubble">⌁</div><h3>Microexpresiones</h3><p>Son expresiones faciales breves que pueden reflejar emociones y complementar lo que una persona comunica.</p></article>
+        <article class="panel soft-mint"><div class="icon-bubble">🤝</div><h3>Comunicación asertiva</h3><p>Consiste en expresar opiniones, ideas y necesidades con honestidad y respeto, teniendo en cuenta a las demás personas.</p></article>
+      </div>
+    </section>
+
+    <section id="asertiva">
+      <div class="section-heading">
+        <div><span class="kicker">03 · En el entorno profesional</span><h2>Comunicación asertiva en ADSO</h2><p>Su papel en el desempeño del tecnólogo en Análisis y Desarrollo de Software.</p></div>
+      </div>
+      <div class="grid-3">
+        <article class="panel"><h3>Claridad en los requisitos</h3><p>Ayuda a que el equipo comprenda lo que necesita el cliente y evita errores o retrabajos.</p></article>
+        <article class="panel"><h3>Colaboración efectiva</h3><p>Permite compartir ideas y opiniones de manera respetuosa para construir soluciones en equipo.</p></article>
+        <article class="panel"><h3>Resolución de conflictos</h3><p>Facilita el diálogo y la búsqueda de acuerdos cuando aparecen diferencias.</p></article>
+        <article class="panel"><h3>Feedback constructivo</h3><p>Permite dar y recibir retroalimentación para aprender y mejorar el producto.</p></article>
+        <article class="panel"><h3>Relación con clientes</h3><p>Ayuda a comprender necesidades, gestionar expectativas y mantener una comunicación clara.</p></article>
+        <article class="panel"><h3>Plazos y recursos</h3><p>Facilita conversar y llegar a acuerdos sobre tiempos de entrega y recursos del proyecto.</p></article>
+      </div>
+    </section>
+
+    <section id="reflexion">
+      <div class="section-heading">
+        <div><span class="kicker">04 · Pensamiento personal</span><h2>Reflexión: tipos de comunicación</h2><p>Lo que representa este aprendizaje en el trabajo y en la vida diaria.</p></div>
+      </div>
+      <article class="panel reflection">
+        <p>Durante esta formación comprendí que no existe una sola manera de comunicarnos. Las palabras son importantes, pero también lo son nuestros gestos, la actitud, la escucha y la forma en que organizamos un mensaje escrito. Cada tipo de comunicación cumple una función y puede influir en cómo otras personas entienden lo que queremos expresar.</p>
+        <p>El reto sobre los tipos de comunicación me permitió reconocer que debemos prestar atención tanto a lo que decimos como a la manera en que lo transmitimos. Aprendí que escuchar con atención, respetar diferentes opiniones y expresarme de forma asertiva ayuda a evitar conflictos y a encontrar soluciones.</p>
+        <p>Como aprendiz de Análisis y Desarrollo de Software, considero que estas habilidades son necesarias para trabajar con otras personas, comprender las necesidades de los usuarios y participar en proyectos donde cada integrante aporta conocimientos e ideas.</p>
+      </article>
+    </section>
+
+    <section id="cuento">
+      <div class="section-heading">
+        <div><span class="kicker">05 · Actividad de escritura</span><h2>Un cuento para recordar</h2><p>Creatividad, vocabulario y una pequeña aventura junto al río.</p></div>
+      </div>
+      <article class="story">
+        <div class="story-text">
+          <span class="tag">Cuento</span>
+          <h3>El salto de la Sapa Caramelo</h3>
+          <p>En la <strong>orilla</strong> del <strong>río Cauca</strong>, entre una <strong>estaca</strong> clavada en la tierra y una <strong>tapa</strong> brillante abandonada cerca del agua, vivía la <strong>Sapa caramelo</strong>. A diferencia del texto original, aquí ella no está mirando un <strong>peñasco</strong> ni contemplando el paisaje en silencio, sino que anda en plena aventura junto a sus <strong>amigos</strong>.</p>
+          <p>Todo empezó cuando un <strong>transeúnte</strong> distraído pasó cerca y, sin querer, provocó un <strong>momento desagradable</strong> al dejar caer un <strong>moco</strong> justo junto a la <strong>tapa</strong> donde ella estaba descansando. La <strong>Sapa caramelo</strong> pegó un <strong>salto</strong> rápido por encima de la <strong>estaca</strong>, no para esconderse con un <strong>nudo en la garganta</strong>, sino para armar un plan divertido con sus <strong>amigos</strong> y convertir ese susto en un juego.</p>
+          <p>Entre risas, decidieron usar la <strong>tapa</strong> como pista de obstáculos y turnarse para hacer el <strong>salto</strong> más alto de toda la <strong>orilla</strong> del <strong>río Cauca</strong>, demostrando que un <strong>momento desagradable</strong> no tiene por qué arruinar un buen día.</p>
+          <div class="quote">A veces, una actitud positiva convierte un pequeño problema en una gran aventura.</div>
+        </div>
+        <div class="story-art">
+          <svg viewBox="0 0 360 300" role="img" aria-label="Sapa caramelo, una ranita verde junto al río">
+            <path d="M0 220 Q85 195 170 220 T360 215 V300 H0Z" fill="#a7d9c2"/>
+            <path d="M0 248 Q90 230 180 250 T360 245 V300 H0Z" fill="#7dbca7"/>
+            <path d="M0 218 Q75 205 145 220 T290 216" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>
+            <path d="M26 221 L37 124 L49 221Z" fill="#b78c69"/>
+            <path d="M20 126 Q39 116 56 126" fill="none" stroke="#8c674d" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="180" cy="205" rx="82" ry="52" fill="#6fb987"/>
+            <circle cx="133" cy="148" r="31" fill="#7bc993"/>
+            <circle cx="227" cy="148" r="31" fill="#7bc993"/>
+            <ellipse cx="180" cy="171" rx="80" ry="59" fill="#7bc993"/>
+            <ellipse cx="151" cy="146" rx="11" ry="15" fill="white"/>
+            <ellipse cx="209" cy="146" rx="11" ry="15" fill="white"/>
+            <circle cx="153" cy="148" r="5.5" fill="#263b35"/>
+            <circle cx="207" cy="148" r="5.5" fill="#263b35"/>
+            <ellipse cx="180" cy="188" rx="37" ry="25" fill="#c0e8a9"/>
+            <path d="M166 187 Q180 201 194 187" fill="none" stroke="#477d69" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="145" cy="180" r="8" fill="#f5a5a7" opacity=".75"/>
+            <circle cx="215" cy="180" r="8" fill="#f5a5a7" opacity=".75"/>
+            <path d="M112 221 Q91 238 82 221 M248 221 Q269 238 278 221" fill="none" stroke="#477d69" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="290" cy="228" rx="33" ry="9" fill="#d7dce1"/>
+            <ellipse cx="290" cy="224" rx="33" ry="9" fill="#f3f4f5" stroke="#aeb7c0" stroke-width="2"/>
+            <path d="M70 88 Q83 62 106 80 M265 78 Q286 57 300 79" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="79" cy="112" r="5" fill="#fff"/><circle cx="284" cy="112" r="7" fill="#fff"/>
+            <path d="M305 151 Q320 135 335 151" fill="none" stroke="#76b994" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <section id="evidencias">
+      <div class="section-heading">
+        <div><span class="kicker">06 · Trabajos realizados</span><h2>Galería de evidencias</h2><p>Accesos a los archivos y actividades desarrolladas durante la formación.</p></div>
+      </div>
+      <div class="grid-3">
+        <article class="work-card">
+        <span class="tag">Evidencia 01</span>
+        <h3>Comunicación no verbal</h3>
+        <p>Actividad sobre kinesis, microexpresiones y otros elementos de la comunicación no verbal.</p>
+        <a class="work-link" href="https://classroom.google.com/c/ODgzMDMxMTIzOTg0/a/ODgzMDMxMTIzOTky/details" target="_blank" rel="noopener noreferrer">Abrir trabajo ↗</a>
+        </article>
+
+<article class="work-card">
+    <span class="tag">Evidencia 02</span>
+    <h3>Función emotiva del lenguaje</h3>
+    <p>Presentación sobre cómo expresamos sentimientos y emociones.</p>
+    <a class="work-link" href="https://docs.google.com/presentation/d/1NjqQoWgWrQg8vtkqJtfBsmY1t1ws9QVn/edit?slide=id.p1#slide=id.p1" target="_blank" rel="noopener noreferrer">Abrir presentación ↗</a>
+</article>
+      </div>
+      <p class="note">Importante: crea una carpeta llamada <strong>trabajos</strong> junto a este index.html y coloca allí tus archivos. Luego cambia cada enlace por el nombre exacto del archivo. Si el archivo es una presentación, puede ser .pptx o .pdf; actualiza también la extensión del enlace.</p>
+    </section>
+
+    <section id="integrantes">
+      <div class="section-heading">
+        <div><span class="kicker">07 · Quién presenta este portafolio</span><h2>Integrante</h2><p>Una aprendiz en formación, construyendo habilidades para su futuro profesional.</p></div>
+      </div>
+      <div class="member-card">
+        <div class="avatar">AL</div>
+        <div><h3>Alejandra Londoño Cantero</h3><p><strong>Aprendiz de Análisis y Desarrollo de Software</strong><br>Ficha 3494620</p><p style="margin-top:10px">Soy aprendiz del programa de Análisis y Desarrollo de Software. Durante mi formación busco fortalecer mis conocimientos técnicos y personales. Considero que la comunicación, el respeto, la responsabilidad y el trabajo en equipo son fundamentales para aprender y desarrollar proyectos que respondan a las necesidades de las personas.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel soft-lavender">
+        <span class="kicker">Reflexión final</span>
+        <h2 style="margin:8px 0 10px">Lo que me llevo de esta competencia</h2>
+        <p>Al finalizar este trimestre, reconozco que comunicarme de manera adecuada es tan importante como adquirir conocimientos técnicos. Aprendí a valorar la escucha, el respeto por las opiniones diferentes y la importancia de expresar mis ideas con claridad. Estos aprendizajes me servirán en mi proceso como tecnóloga, especialmente al trabajar en equipo, compartir propuestas y comprender a los usuarios.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>Alejandra Londoño Cantero</strong> · Ficha 3494620<br>
+      Trabajo final de comunicaciones · 2026
+    </footer>
+  </main>
+</body>
+</html>
